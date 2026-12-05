@@ -334,7 +334,15 @@ export default function BusinessOverview({ userEmail = '' }: { userEmail?: strin
   return (
     // Held at reduced opacity while refreshing rather than replaced by a
     // skeleton, so the page never jumps while someone is looking at it.
-    <div className={`space-y-4 transition-opacity ${refreshing ? 'opacity-60' : 'opacity-100'}`}>
+    // The padding belongs here, not on <main>: that element is shared by every
+    // view and each one brings its own, so adding it there would double it
+    // everywhere else. This view was the only one that never brought any,
+    // which is why it alone sat flush against the sidebar.
+    <div
+      className={`p-4 sm:p-6 space-y-4 sm:space-y-5 transition-opacity ${
+        refreshing ? 'opacity-60' : 'opacity-100'
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-slate-900 tracking-tight">Business overview</h2>
