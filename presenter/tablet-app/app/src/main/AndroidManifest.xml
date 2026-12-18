@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- Tablets only. Google Play reads this and hides the app from phones.
+       It does not stop a sideloaded APK from installing, so MainActivity
+       also refuses to run below 600dp. -->
+  <supports-screens
+    android:smallScreens="false"
+    android:normalScreens="false"
+    android:largeScreens="true"
+    android:xlargeScreens="true"
+    android:requiresSmallestWidthDp="600" />
+
+  <application
+    android:allowBackup="false"
+    android:hardwareAccelerated="true"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher"
+    android:theme="@style/Theme.Manve.Splash">
+
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:screenOrientation="sensorLandscape"
+      android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

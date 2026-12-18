@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#0A0C11</color>
+  <color name="brand">#3B6EF5</color>
+
+  <!-- Native splash: the logo on the app's dark background. It hands over to
+       the web splash (ring + MANVE wordmark) in index.html, which uses the
+       same colour, so the two read as one animation. -->
+  <style name="Theme.Manve.Splash" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">@color/bg</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    <item name="postSplashScreenTheme">@style/Theme.Manve</item>
+  </style>
+
+  <style name="Theme.Manve" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+  </style>
+</resources>
