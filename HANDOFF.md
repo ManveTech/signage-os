@@ -452,3 +452,19 @@ Things that have each cost a session to discover.
   `BlueStar-DigiTech-*.apk|aab` (phone). Git-ignored.
 - **Older docs:** `documentation/` and the root `*_SUMMARY.md` / `*_GUIDE.md`
   files predate most of this work and are partly stale. Treat the code as truth.
+
+---
+
+## Session log
+
+Newest first. One entry per session, written at wrap-up (see `CLAUDE.md`, "Laptop ↔ cloud"). No secrets.
+
+### 2026-12-19 · Cloud
+- Set up laptop ↔ cloud handover: this Session log, and the routine in `CLAUDE.md`. Nothing else changed.
+- On `main` since this file was written (12 Dec): `presenter/`, a 360° demo tablet app (Android wrapper +
+  `tablet-ui/`), and its APK in `360 demo app/`.
+- Cloud sessions install with every dependency except `tizen` (a GitHub tarball the cloud can't fetch); only
+  Samsung packaging needs it. `npm run lint` (tsc) and `npm run build` pass there.
+- Cloud sessions can't push to this repo until the Claude GitHub App is installed on the **ManveTech** org.
+- The owner says the secrets in the tracked root `.env` were rotated on 18 Dec. Untracking `.env`/`.env.bak` is
+  still worth doing: the repo is public.

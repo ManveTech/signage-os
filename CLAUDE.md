@@ -81,3 +81,18 @@ Don't re-propose these; see HANDOFF.md §8 for the reasoning.
 - TVs keep playing when a licence lapses; only the dashboard pauses.
 - Razorpay stays in the phone app.
 - Custom domains and PPT support are deferred.
+
+## Laptop ↔ cloud: how sessions hand over
+
+The owner works from two places, **never at the same time**: Claude Code on the MacBook, and Claude Code in the cloud
+(claude.ai/code or the Claude app; a fresh machine each session, deleted afterwards). GitHub `main` is the source
+of truth, and **`HANDOFF.md` is the shared memory**: its **Session log** (at the end) says what happened most recently, and where.
+
+- **Start of a session:** `git pull --ff-only origin main` first. If it fails or the tree is dirty, stop and tell the
+  owner; never stash, reset or force. Then read the newest Session log entries and say in 2–3 lines where things stand.
+- **When the owner says "wrap up", "switching" or "done for today":** add an entry at the **top** of the Session log
+  (date, Laptop or Cloud, what changed, decisions, what's next), and correct any part of `HANDOFF.md` that is no longer true.
+  Then list the changed files and ask before committing and pushing. In a cloud session, say plainly that anything
+  not pushed is lost when the machine is deleted.
+- Cloud sessions can't reach the Mac, phones, TVs, kiosks, keystores or anything on the home network. Builds and
+  signing that need them are laptop-only.
